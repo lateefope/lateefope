@@ -1,0 +1,1 @@
+<section class="mx-auto max-w-3xl px-4 py-24 text-center"><h1 class="text-6xl font-black">404</h1><p class="mt-4 text-neutral-500">The PrimeWear page you requested was not found.</p><a href="/" class="mt-8 inline-flex rounded-full bg-brand px-6 py-3 text-white">Go home</a></section>
