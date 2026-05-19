@@ -1,0 +1,33 @@
+<?php
+use App\Controllers\Admin\DashboardController;
+use App\Controllers\AuthController;
+use App\Controllers\CartController;
+use App\Controllers\HomeController;
+use App\Controllers\PaymentController;
+use App\Controllers\ShopController;
+use App\Middleware\AdminMiddleware;
+use App\Middleware\AuthMiddleware;
+use App\Middleware\CsrfMiddleware;
+
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/shop', [ShopController::class, 'index']);
+$router->get('/product/{slug}', [ShopController::class, 'show']);
+$router->get('/category/{slug}', [ShopController::class, 'category']);
+$router->get('/cart', [CartController::class, 'index']);
+$router->post('/cart/add', [CartController::class, 'add'], [CsrfMiddleware::class]);
+$router->get('/checkout', [CartController::class, 'checkout'], [AuthMiddleware::class]);
+$router->get('/wishlist', [CartController::class, 'wishlist'], [AuthMiddleware::class]);
+$router->get('/dashboard', [CartController::class, 'dashboard'], [AuthMiddleware::class]);
+$router->get('/login', [AuthController::class, 'login']);
+$router->get('/register', [AuthController::class, 'register']);
+$router->get('/forgot-password', [AuthController::class, 'forgot']);
+$router->post('/login', [AuthController::class, 'authenticate'], [CsrfMiddleware::class]);
+$router->post('/admin/login', [AuthController::class, 'authenticate'], [CsrfMiddleware::class]);
+$router->post('/logout', [AuthController::class, 'logout'], [CsrfMiddleware::class]);
+$router->get('/admin/login', [AuthController::class, 'login']);
+$router->get('/admin', [DashboardController::class, 'index'], [AdminMiddleware::class]);
+$router->get('/admin/{resource}', [DashboardController::class, 'resource'], [AdminMiddleware::class]);
+$router->post('/payment/paystack/initialize', [PaymentController::class, 'initializePaystack'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/webhooks/paystack', [PaymentController::class, 'paystackWebhook']);
+$router->post('/webhooks/vessel', [PaymentController::class, 'vesselWebhook']);
+$router->get('/{page}', [HomeController::class, 'page']);

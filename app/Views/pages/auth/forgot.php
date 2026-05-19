@@ -1,0 +1,1 @@
+<section class="mx-auto max-w-lg px-4 py-16"><h1 class="text-4xl font-black">Reset password</h1><form class="mt-6 rounded-3xl border p-8"><?= csrf_field() ?><input class="w-full rounded-xl border px-4 py-3" type="email" placeholder="Email"><button class="mt-4 w-full rounded-xl bg-brand py-3 text-white">Send reset link</button></form></section>
